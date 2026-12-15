@@ -37,7 +37,9 @@ ColorEnum convert_by_pun(Color c) {
 
     TypePun pun;
     // TODO: 补全类型双关转换
-
+    pun.c = c;
+    //C可以，C++不允许的未定义行为：ColorEnum e1 = pun.c;
+    pun.e = static_cast<ColorEnum>(c);//会覆盖之前的pun.c赋值
     return pun.e;
 }
 
